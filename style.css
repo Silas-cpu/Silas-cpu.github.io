@@ -124,9 +124,9 @@ main>section+section{margin-top:clamp(60px,5.4vw,82px)}
 h2{font-size:clamp(28px,2.22vw,35px);font-weight:780;letter-spacing:-.025em;line-height:1.34}
 .section-title h2::before{content:"#";font:750 .94em/1 var(--mono);margin-right:12px;color:var(--accent)}
 .section-title>span{font:500 16px/1.1 var(--mono);color:var(--muted);position:relative;top:3px}
-.run-demo{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:14px;min-height:38px;padding:6px 12px;font-weight:600;color:var(--accent);background:var(--accent-bg);border-radius:9px;transition:color .2s,background-color .2s}
+.run-demo{display:flex;align-items:center;gap:7px;margin-left:22px;font-size:14px;min-height:40px;padding:6px 12px;font-weight:600;color:var(--accent);background:var(--accent-bg);border-radius:9px;transition:color .2s,background-color .2s}
 .run-demo i{width:16px;height:16px}
-.run-demo:hover{background:var(--action);color:white}
+.run-demo:is(:hover,:focus-visible){background:var(--action);color:white}
 .run-demo svg{stroke-width:2.2}
 .main-projects{display:grid;gap:clamp(16px,1.6vw,24px)}
 @media screen and (min-width:980px){
@@ -169,7 +169,7 @@ h2{font-size:clamp(28px,2.22vw,35px);font-weight:780;letter-spacing:-.025em;line
 
 .project-name{font-size:clamp(21px,1.64vw,26px);font-weight:710;letter-spacing:-.02em;line-height:1.38}
 .jump{width:24px;height:24px;color:var(--muted);transition:transform .2s,color .2s}
-.work:hover [data-icon]:last-child{transform:translate(2px,-2px);color:var(--accent)}
+.work-detail:is(:hover,:focus-visible) strong i{transform:translate(2px,-2px);color:var(--accent)}
 .main-project:hover .jump{transform:translate(1px,-1px)}
 .desc,dd,.modal-text,.skill p{font-size:15px;line-height:1.82;color:var(--muted);text-wrap:pretty}
 .project-copy .desc{margin:14px 0 22px}
@@ -178,21 +178,23 @@ h2{font-size:clamp(28px,2.22vw,35px);font-weight:780;letter-spacing:-.025em;line
 .minor-heading{font-size:21px;font-weight:710;margin:35px 0 14px}
 #works,#awardList{overflow:hidden;background:var(--page);padding:0 23px;border-radius:18px}
 .work,.award,.skill{width:100%;border-bottom:1px solid var(--subtle);display:grid;align-items:center;gap:18px;padding:20px 0;transition:background-color .2s}
-.work{grid-template-columns:28px minmax(180px,.8fr) 2fr 24px}
-.work>i{width:24px;height:24px;transition:transform .2s}
-.work strong{font-size:17px}
-.work .note{color:var(--muted);font-size:14px}
+.work{grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0}
+.work-detail{display:grid;grid-template-columns:28px clamp(180px,21vw,300px) 1fr;align-items:center;gap:18px;padding:20px 0}
+.work-detail:focus-visible{outline-offset:-3px;border-radius:9px}
+.work-detail>i{color:var(--accent);width:24px;height:24px}
+.work strong{display:flex;align-items:center;gap:6px;font-size:17px}
+.work strong i{width:17px;height:17px;color:var(--muted);transition:transform .2s,color .2s}
+.work .note{color:var(--muted);font-size:14px;text-wrap:balance}
 .filters{gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.work>i:first-child{color:var(--accent)}
-.work>i:last-child,.award>i{color:var(--muted);width:20px;height:20px}
+.award>i{color:var(--muted);width:20px;height:20px}
 .work:last-child,.award:last-child,.skill:last-child{border:0}
-.work,.award{position:relative;isolation:isolate;transition:color .2s}
-.work::before,.award::before{content:"";position:absolute;inset:4px 0;background:var(--accent-bg);border-radius:9px;box-shadow:-11px 0 var(--accent-bg),11px 0 var(--accent-bg);opacity:0;z-index:-1;transition:opacity .22s,transform .3s}
-:is(.work,.award):is(:hover,:focus-visible)::before{opacity:.76}
-.work:hover,.award:hover{color:var(--accent)}
+.work-detail,.award{position:relative;isolation:isolate;transition:color .2s}
+.work-detail::before,.award::before{content:"";position:absolute;inset:4px 0;background:var(--accent-bg);border-radius:9px;box-shadow:-11px 0 var(--accent-bg),11px 0 var(--accent-bg);opacity:0;z-index:-1;transition:opacity .22s,transform .3s}
+:is(.work-detail,.award):is(:hover,:focus-visible)::before{opacity:.76}
+.work-detail:hover,.award:hover{color:var(--accent)}
 .award>i{transition:transform .3s}
 .award:hover>i{transform:scale(1.1) rotate(-6deg)}
-.work:hover .note,.award:hover .text>span,.award:hover i{color:var(--body)}
+.work-detail:hover .note,.award:hover .text>span,.award:hover i{color:var(--body)}
 .filter{padding:8px 15px;font-size:14px;font-weight:550;background:var(--page);color:var(--body);border-radius:9px;transition:background-color .2s,color .2s}
 .filter span{font:500 12px/1 var(--mono);margin-left:8px}
 .filter[aria-pressed=true]{color:white;background:var(--action)}
@@ -412,6 +414,17 @@ dialog::backdrop{background:rgb(9 22 52 / .43);backdrop-filter:blur(5px)}
   .education{grid-template-columns:36% 1fr}
   .education dl{grid-template-columns:64px 1fr;gap:14px}
 }
+@media(max-width:859px){
+  .work{padding:12px 4px 16px}
+  .work-detail{grid-template-columns:24px 1fr;gap:6px 13px;padding:5px 0}
+  .work .note{grid-column:2;font-size:13px}
+  .run-demo{font-size:13px;padding:7px 12px;gap:5px;min-height:42px}
+  .run-demo i{width:15px;height:15px}
+}
+@media(max-width:559px){
+  .work{grid-template-columns:1fr}
+  .run-demo{justify-self:start;margin:8px 0 0 37px}
+}
 @media(max-width:767px){
   :root{--header:60px;--overlap:25px}
   .wrap{width:calc(100% - 40px);max-width:570px}
@@ -451,8 +464,6 @@ dialog::backdrop{background:rgb(9 22 52 / .43);backdrop-filter:blur(5px)}
   h2{font-size:25px}
   .section-title h2::before{margin-right:7px}
   .section-title>span{font-size:13px}
-  .run-demo{font-size:13px;padding:7px 10px;gap:4px;min-height:35px}
-  .run-demo i{width:15px;height:15px}
   #works,#awardList{padding-inline:16px}
   #skillList{grid-template-columns:1fr}
   .skill>i{background:none}
@@ -488,9 +499,6 @@ dialog::backdrop{background:rgb(9 22 52 / .43);backdrop-filter:blur(5px)}
   .tags{gap:5px}
   .tags span{font-size:11px;padding:3px 6px}
   .minor-heading{margin-top:32px}
-  .work{grid-template-columns:24px 1fr 20px;gap:6px 13px;padding:16px 4px}
-  .work .note{grid-column:2/3;font-size:13px}
-  .work i:last-child{grid-column:3;grid-row:1}
   .filters{gap:7px;margin-bottom:17px}
   .filter{font-size:13px;padding:6px 9px}
   .filter span{font-size:11px;margin-left:5px}
@@ -525,9 +533,6 @@ dialog::backdrop{background:rgb(9 22 52 / .43);backdrop-filter:blur(5px)}
   .demo-actions button{font-size:13px;padding:9px 10px}
 }
 
-@media(max-width:420px){
-  #projects .section-title>span{display:none}
-}
 @media(max-width:374px){
   .trial{grid-template-columns:1fr}
   .trial .metric{display:flex;align-items:center;gap:14px}

@@ -149,7 +149,7 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
   .main-project .tags span:nth-child(2){transition-delay:45ms}
   .main-project .tags span:nth-child(3){transition-delay:90ms}
   .main-project .tags span:nth-child(4){transition-delay:135ms}
-  .main-project:active,.button:active,.work:active,.award:active{scale:.99}
+  .main-project:active,.button:active,.work-detail:active,.award:active{scale:.99}
   .badge{position:relative;animation:pop .52s var(--pop) .37s backwards}
   .medal{animation-delay:.45s;transform-origin:50% 15%}
   .rocket{animation-delay:.53s}
@@ -176,8 +176,8 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
   @keyframes award-in{from{opacity:0;transform:translateY(10px)}}
   .changing .award{animation:row-in .32s var(--ease-out) var(--delay,0s) backwards}
   @keyframes row-in{from{opacity:.25;transform:translateX(-12px)}}
-  .work::before,.award::before{transform:scaleX(.97)}
-  :is(.work,.award):is(:hover,:focus-visible)::before{transform:scaleX(1)}
+  .work-detail::before,.award::before{transform:scaleX(.97)}
+  :is(.work-detail,.award):is(:hover,:focus-visible)::before{transform:scaleX(1)}
   .run-demo:hover i{animation:pop .46s var(--pop)}
   .main-project:is(:hover,:focus-visible) .tags span{background:var(--accent-bg);color:var(--accent)}
   .skill::before{

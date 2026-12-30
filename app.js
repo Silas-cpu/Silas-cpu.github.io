@@ -138,9 +138,22 @@ projects.forEach((p, index) => {
       </span>`
     $('#mainProjects').append(button)
   } else {
-    button.className = 'work'
-    button.innerHTML = `${glyph(p.icon)}<strong>${p.title}</strong><span class="note">${p.summary}</span>${glyph('arrow-up-right')}`
-    $('#works').append(button)
+    const row = document.createElement('div')
+    row.className = 'work'
+    button.className = 'work-detail'
+    button.innerHTML = `${glyph(p.icon)}<strong>${p.title}${glyph('arrow-up-right')}</strong><span class="note">${p.summary}</span>`
+    row.append(button)
+    if (p.demo) {
+      const run = document.createElement('button')
+      run.type = 'button'
+      run.id = 'runDemo'
+      run.className = 'run-demo'
+      run.setAttribute('aria-haspopup', 'dialog')
+      run.innerHTML = glyph('player-play') + '运行 DFS 演示'
+      run.onclick = () => runDemo(index)
+      row.append(run)
+    }
+    $('#works').append(row)
   }
 })
 $('#skillList').innerHTML = skills.map(([sym,label,body,stack], i) => `
@@ -219,9 +232,12 @@ detail.addEventListener('keydown',e => {
   if (e.key === 'ArrowRight') $('.next',detail)?.click()
 })
 let stopDemo = () => {}
-detail.addEventListener('close', () => stopDemo())
-$('#runDemo').onclick = () => {
-  openProject(projects.findIndex(p => p.demo))
+detail.addEventListener('close', () => {
+  // 关闭事件可能在下一次打开后才到达，不能暂停刚启动的演示。
+  if (!detail.open) stopDemo()
+})
+function runDemo(index) {
+  openProject(index)
   $('#demo').scrollIntoView({block:'center',behavior:'instant'})
   $('#play').focus({preventScroll:true})
   if (motionEnabled()) $('#play').click()
