@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>钱昱丞 · Java 后端与 AI 应用开发 | 个人简历</title>
+  <meta name="description" content="钱昱丞，长沙理工大学计算机科学与技术专业 2028 届本科生。项目包括乡素智联、国意新象（文枢诗汇升级版）、智慧护理平台、智联鱼跃和法律服务平台，附算法演示和竞赛荣誉。">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <meta property="og:title" content="钱昱丞 · 计算机科学与技术">
+  <meta property="og:description" content="长沙理工大学 2028 届本科生，专注 Java 后端开发、AI 应用与算法竞赛。">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="./assets/studio-day.webp">
+  <script>
+    try {
+      if (localStorage.getItem('qyc-motion') === 'off') document.documentElement.dataset.motion = 'off'
+      const saved = localStorage.getItem('qyc-theme')
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+        ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./motion.css">
+  <script defer src="./assets/icons/tabler.js"></script>
+  <script defer src="./resume.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./motion.js"></script>
+  <script defer src="./scenes.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#overview" aria-label="钱昱丞，返回首页"><span class="mark" data-icon="code"></span>QYC</a>
+      <nav id="nav" aria-label="简历目录">
+        <a href="#overview" aria-current="location">首页</a>
+        <a href="#projects">项目经历</a>
+        <a href="#awards">竞赛荣誉</a>
+        <a href="#skills">专业技能</a>
+        <a href="#education">教育背景</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+      <div class="tools">
+        <button class="tool finder" id="find" aria-label="搜索简历" aria-keyshortcuts="Control+k Meta+k /" title="搜索简历 (Ctrl + K)"><i data-icon="search"></i><span>搜索</span><kbd>/</kbd></button>
+        <button class="tool" id="motion" aria-label="页面动效" aria-pressed="true" title="关闭页面动效">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M10 4c1.2 6 2.7 7.6 8.5 8.5-5.8.9-7.3 2.5-8.5 8.5-1.1-6-2.6-7.6-8.5-8.5C7.4 11.6 8.9 10 10 4Z"/>
+            <path class="spark" d="M19 2v6m-3-3h6M19 17v4m-2-2h4"/>
+            <path class="slash" d="M3 3l18 18"/>
+          </svg>
+        </button>
+        <button class="tool" id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button>
+        <button class="tool" id="menu" aria-controls="nav" aria-expanded="false" aria-label="打开目录"><i data-icon="menu-2"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="overview" aria-labelledby="name">
+      <div class="intro">
+        <button class="enlarge" data-figure="studio-day" aria-label="放大编程场景插画" aria-haspopup="dialog">
+          <img class="scene day" src="./assets/studio-day.webp" width="1672" height="941" alt="晴天窗前，戴耳机的学生正在双屏电脑前编程" fetchpriority="high">
+          <img class="scene night" src="./assets/studio-night.webp" width="1672" height="941" alt="星空下的书桌与亮着的代码编辑器">
+          <span class="weather" aria-hidden="true">
+            <svg class="studio-ink" viewBox="0 0 1672 941" fill="none" focusable="false">
+              <defs>
+                <path id="glint" d="M-2-15h4v9h4v4h9v4H6v4H2v9h-4V6h-4V2h-9v-4h9v-4h4Z" fill="currentColor"/>
+                <path id="leaf" d="M-17 3h5v-6h6v-5H7v-4h12v7h-5v8H9v5H-7v-2h-10Z" fill="currentColor"/>
+                <path id="doze" d="M0 0h18v5H0ZM12 5h6v4h-6ZM6 9h6v4H6ZM0 13h6v4H0ZM0 17h18v5H0Z" fill="#fff" stroke-width="3" stroke="#375186" paint-order="stroke"/>
+              </defs>
+              <g class="day-sky">
+                <g class="flight">
+                  <path d="M226 200C345 201 401 81 445 123C497 173 358 194 414 149C453 118 492 180 572 137" stroke="#fff" stroke-width="4" stroke-dasharray="9 11" stroke-linecap="round" opacity=".94"/>
+                  <g transform="translate(615 128)">
+                    <g class="plane" stroke="#234eb3" stroke-width="4.5" stroke-linejoin="round">
+                      <path fill="#fff" d="M-54-1 53-38 22 33-11 14-30 29-29 9Z"/>
+                      <path fill="#a7d5ff" d="M-29 9 53-38-11 14-30 29Z"/>
+                      <path fill="#3974db" d="m-11 14-19 15 11-20Z"/>
+                      <path d="M-19 9 53-38"/>
+                    </g>
+                  </g>
+                </g>
+                <use href="#leaf" class="leaf breeze" x="922" y="159" color="#75ad20"/>
+                <use href="#leaf" class="leaf gust" x="1050" y="131" color="#b7d830"/>
+              </g>
+              <g class="night-sky" color="#d4efff">
+                <g class="meteor">
+                  <path d="M0 0 173-95 11 2Z" fill="#6fc4ff" opacity=".5"/>
+                  <path d="M0 0 100-54 9 1Z" fill="#edfaff"/>
+                  <use href="#glint" color="white"/>
+                </g>
+                <use class="star" href="#glint" x="526" y="202"/>
+                <use class="star" href="#glint" x="768" y="237"/>
+                <use class="star" href="#glint" x="591" y="64"/>
+                <use class="star" href="#glint" x="1019" y="187"/>
+                <use class="star" href="#glint" x="575" y="279"/>
+              </g>
+              <g class="editor">
+                <path class="line-one" fill="#ff8cd6" d="M800 498h21v5h-21z"/>
+                <path class="line-two" fill="#54e1ff" d="M825 498h44v5h-44z"/>
+                <path class="line-three" fill="#ffa76c" d="M786 589l35-1v6l-35 1Z"/>
+                <path class="line-four" fill="#59d9ff" d="M825 588l42-1v6l-42 1Z"/>
+                <path class="code-caret" fill="#fff" d="M872 584h3v12h-3Z"/>
+              </g>
+              <g class="steam" stroke="#fff" stroke-linejoin="round" stroke-width="5">
+                <path d="M660 691v-9l-6-5v-9l7-6v-8"/>
+                <path d="M681 690v-8l7-5v-9l-8-6v-10"/>
+              </g>
+              <g transform="translate(1520 553)">
+                <use href="#doze" class="sleep"/>
+                <use href="#doze" class="sleep"/>
+              </g>
+            </svg>
+          </span>
+        </button>
+        <div class="wrap profile">
+        <div class="identity">
+          <p class="greeting" lang="en"><span class="terminal"><span class="type-mask"><span>Hello, World!</span></span><span class="caret" aria-hidden="true"></span></span></p>
+          <h1 id="name"><strong><b>钱</b><b>昱</b><b>丞</b></strong> <span lang="en">Qian Yucheng</span></h1>
+          <p class="specialties">Java 后端开发<span>·</span>AI 应用开发<span>·</span>算法竞赛</p>
+          <p class="university"><i data-icon="school"></i>长沙理工大学 <span></span> 计算机科学与技术 <span></span> 2028 届</p>
+          <div class="actions">
+            <a class="button primary" href="./assets/resume.pdf" download="钱昱丞-个人简历.pdf"><i data-icon="download"></i>下载简历</a>
+            <a class="button" href="#contact"><i data-icon="mail"></i>联系我</a>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="wrap highlights" aria-label="个人亮点">
+        <a href="#awards" data-filter="national">
+          <i class="badge trophy" aria-hidden="true"></i>
+          <div><strong>7<small> 项</small></strong><span>全国性竞赛获奖</span></div>
+        </a>
+        <a href="#awards" data-filter="regional">
+          <i class="badge medal" aria-hidden="true"></i>
+          <div><strong>5<small> 项</small></strong><span>省级及赛区获奖</span></div>
+        </a>
+        <a href="#education">
+          <i class="badge rocket" aria-hidden="true"></i>
+          <div><strong class="han">国家级</strong><span>大创项目立项</span></div>
+        </a>
+        <a href="#education">
+          <i class="badge cap" aria-hidden="true"></i>
+          <div><strong>3.54</strong><span>平均学分绩点 GPA</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap" aria-labelledby="projects-title">
+      <div class="section-title">
+        <h2 id="projects-title">项目经历</h2><span lang="en">Projects</span>
+        <button class="run-demo" id="runDemo" aria-haspopup="dialog"><i data-icon="player-play"></i>运行 DFS 演示</button>
+      </div>
+      <div class="main-projects" id="mainProjects"></div>
+      <h3 class="minor-heading">竞赛作品</h3>
+      <div id="works"></div>
+    </section>
+
+    <section id="awards" class="wrap" aria-labelledby="awards-title">
+      <div class="section-title">
+        <h2 id="awards-title">竞赛荣誉</h2><span lang="en">Honors</span>
+      </div>
+      <div class="filters" role="group" aria-label="筛选荣誉" id="filterBar"></div>
+      <div id="awardList"></div>
+      <div class="table-end">
+        <span class="mono" id="awardCount" role="status"></span>
+        <button type="button" class="link" id="expandAwards"></button>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap" aria-labelledby="skills-title">
+      <div class="section-title">
+        <h2 id="skills-title">专业技能</h2><span lang="en">Skills</span>
+      </div>
+      <div id="skillList"></div>
+    </section>
+
+    <section id="education" class="wrap" aria-labelledby="education-title">
+      <div class="section-title">
+        <h2 id="education-title">教育背景</h2><span lang="en">Education</span>
+      </div>
+      <div class="education">
+        <div class="edu-main">
+          <p class="mono"><i data-icon="calendar"></i> 2024.09 至 2028.06 <span>预计毕业</span></p>
+          <h3>长沙理工大学</h3>
+          <p>计算机科学与技术 · 本科</p>
+          <p class="gpa">GPA <strong>3.54</strong></p>
+        </div>
+        <dl>
+          <dt>主修课程</dt>
+          <dd>数据结构、算法设计、Java 程序设计、操作系统、软件工程概论、机器学习、深度学习、嵌入式系统、单片机原理及应用。</dd>
+          <dt>创新实践</dt>
+          <dd>参与国家级立项的大学生创新创业项目，获优秀学生一等奖学金、二等学业奖学金及学习科技竞赛奖单项奖学金。</dd>
+          <dt>校园经历</dt>
+          <dd>曾任学院就业助理、院关心下一代工作委员会学生委员、班级生活权益委员，参与年级工作组。获评三好学生、优秀学生干部、优秀团干。</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap" aria-labelledby="contact-title">
+      <div class="section-title">
+        <h2 id="contact-title">联系方式</h2><span lang="en">Contact</span>
+      </div>
+      <div class="contact">
+        <a class="email" href="mailto:qyc_email2025@163.com">qyc_email2025@163.com<i data-icon="arrow-up-right"></i></a>
+        <button class="button" id="copy"><i data-icon="copy"></i>复制邮箱</button>
+      </div>
+      <div id="copyState" role="status"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span class="mono">© 钱昱丞 <span>/</span> Qian Yucheng</span>
+    <a class="link" href="#overview">回到顶部<i data-icon="arrow-up"></i></a>
+  </footer>
+  <dialog id="detail" aria-labelledby="detailTitle" class="detail"></dialog>
+  <dialog id="viewer" aria-labelledby="viewerTitle" class="viewer"></dialog>
+  <dialog id="palette" aria-label="搜索简历">
+    <div class="search-line">
+      <i data-icon="search"></i>
+      <input id="search" type="search" placeholder="搜索项目、荣誉、技能或章节" aria-label="搜索简历内容" autocomplete="off" autofocus>
+      <button class="icon" data-close aria-label="关闭搜索"><i data-icon="x"></i></button>
+    </div>
+    <div id="results"></div>
+    <div class="search-footer"><span>↑ ↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></div>
+  </dialog>
+  <noscript>请启用 JavaScript 查看交互内容，或使用“下载简历”阅读 PDF 版。</noscript>
+</body>
+</html>
